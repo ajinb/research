@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research — Ajin Baby</title>
+<link rel="canonical" href="https://ajinb.github.io/research/">
+<meta name="description" content="Preprints by Ajin Baby on AI-enabled cloud infrastructure, agent reliability, and MCP.">
+<style>:root{--bg:#fdfdfc;--fg:#1c1c1a;--muted:#5d5d58;--rule:#e3e2dd;--accent:#0b5cad;--code:#f1f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e8e6e1;--muted:#a3a19b;--rule:#2e2d2a;--accent:#7ab4f0;--code:#22211f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .6rem}
+h2{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .6rem}
+a{color:var(--accent)}
+.meta,.note,.crumb,footer,.links{font-family:system-ui,sans-serif;font-size:.9rem}
+.meta{color:var(--muted);margin:0 0 1rem}
+.authors{font-size:1.05rem;margin:0 0 .2rem}
+.note{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none;margin:1.2rem 0}
+.links a{font-weight:600}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre{background:var(--code);padding:1rem;overflow-x:auto;font:.8rem/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.kw{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+ul.papers{list-style:none;padding:0}
+ul.papers li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+ul.papers li a.t{font-size:1.1rem;font-weight:600;text-decoration:none}
+ul.papers p{margin:.3rem 0 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted)}</style>
+</head>
+<body>
+<main>
+<h1>Research</h1>
+<p class="meta">Preprints by Ajin Baby on AI-enabled cloud infrastructure, agent reliability, and the Model Context Protocol. Each paper ships with public, runnable companion code.</p>
+<ul class="papers"><li><a class="t" href="stateless-protocol-stateful-problem/">Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks</a><p class="meta">Ajin Baby · September 2026 · v0.1 · <a href="stateless-protocol-stateful-problem/stateless-protocol-stateful-problem.pdf">PDF</a></p><p>The MCP Tasks extension specifies a lifecycle and leaves the operational policy open. A measured study of durability, poll cost, failure classification, and a client/server coupling that silently cancels live work.</p></li><li><a class="t" href="incident-derived-regression-testing/">From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails</a><p class="meta">Ajin Baby · September 2026 · v0.1 · <a href="incident-derived-regression-testing/incident-derived-regression-testing.pdf">PDF</a></p><p>A corpus of ten publicly documented AI-agent production failures, normalised into runnable reproductions behind a CI gate, with a measured ablation showing which guards are load-bearing and what configuration drift costs.</p></li><li><a class="t" href="stable-by-design-remediation-loops/">Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops</a><p class="meta">Ajin Baby · September 2026 · v0.3.1 · <a href="stable-by-design-remediation-loops/stable-by-design-remediation-loops.pdf">PDF</a></p><p>Self-healing systems fail as loops, not decisions. A control-theoretic model of AI remediation, its instability modes, and the constructs that settle them — measured.</p></li></ul>
+<footer>Ajin Baby · <a href="https://cloudandsre.com/research/">cloudandsre.com/research</a> · <a href="https://github.com/ajinb/research">source</a> · <a href="https://orcid.org/0009-0007-6190-9516">ORCID</a></footer>
+</main>
+</body>
+</html>

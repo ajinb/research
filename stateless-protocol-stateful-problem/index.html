@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks</title>
+<link rel="canonical" href="https://ajinb.github.io/research/stateless-protocol-stateful-problem/">
+<meta name="citation_title" content="Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks">
+<meta name="citation_author" content="Baby, Ajin">
+<meta name="citation_publication_date" content="2026/09/03">
+<meta name="citation_online_date" content="2026/09/03">
+<meta name="citation_abstract_html_url" content="https://ajinb.github.io/research/stateless-protocol-stateful-problem/">
+<meta name="citation_pdf_url" content="https://ajinb.github.io/research/stateless-protocol-stateful-problem/stateless-protocol-stateful-problem.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="Model Context Protocol; MCP; agentic infrastructure; durable execution; retry semantics; task lifecycle; reliability; site reliability engineering">
+<meta name="citation_technical_report_institution" content="cloudandsre.com">
+<meta name="description" content="The MCP Tasks extension specifies a lifecycle and leaves the operational policy open. A measured study of durability, poll cost, failure classification, and a client/server coupling that silently cancels live work.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://ajinb.github.io/research/stateless-protocol-stateful-problem/", "url": "https://ajinb.github.io/research/stateless-protocol-stateful-problem/", "sameAs": ["https://cloudandsre.com/research/stateless-protocol-stateful-problem/"], "headline": "Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks", "name": "Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks", "description": "The MCP Tasks extension specifies a lifecycle and leaves the operational policy open. A measured study of durability, poll cost, failure classification, and a client/server coupling that silently cancels live work.", "abstract": "The 2026-07-28 Model Context Protocol release candidate removed the initialize/initialized handshake and the Mcp-Session-Id header, making the protocol core stateless so that any request can land on any server instance. This is a good trade — servers become deployable on serverless and edge infrastructure — but statelessness does not delete state, it relocates it. The Tasks extension carries what remains: a server may answer a long-running request with a durable task handle that the client drives through tasks/get, tasks/update and tasks/cancel. The extension specifies the lifecycle carefully and the operational policy not at all, and the project's own 2026 roadmap says so, naming retry semantics on transient failure and result-retention expiry as lifecycle gaps still to close. This paper is one opinionated, measured set of answers to that gap. We contribute (1) a reference policy layer — failure classification into transient/permanent/poison, restart triage for in-flight work, deadline/orphan/expiry reaping, and client-side adaptive polling that treats the server's interval hint as a floor; and (2) a measured study (E1–E4, deterministic, offline). The study finds: a non-durable store honours 0% of issued handles across a restart against SQLite's 100%, with in-flight work triaged rather than dropped; the poll cost/staleness frontier is governed by task duration, not by policy — backoff to a 30 s ceiling saves under 5% of polls on a one-minute task while costing 5.4× the staleness, and saves 86% of them on a thirty-minute task while costing 1.3% of its duration, which is precisely why the extension's pollIntervalMs hint is load-bearing rather than advisory, since the client cannot know its own duration class; defaulting unrecognised errors to transient, as most retry libraries do, doubles attempt volume and manufactures 60 dead-letter entries per 100 failures for zero additional recovered work when unknowns are not in fact retryable, and only breaks even once most of them are; and, finally, client backoff and server orphan reclamation are the same number viewed from two sides — a client following the extension's own advice to back off is cancelled mid-flight by a server reading silence as abandonment, whenever the client's maximum poll gap exceeds the server's orphan window, a cross-party invariant that neither side can check alone and that no part of the specification states.", "datePublished": "2026-09-03", "dateModified": "2026-09-03", "keywords": "Model Context Protocol, MCP, agentic infrastructure, durable execution, retry semantics, task lifecycle, reliability, site reliability engineering", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "preprint", "version": "v0.1", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://ajinb.github.io/research/stateless-protocol-stateful-problem/stateless-protocol-stateful-problem.pdf", "encodingFormat": "application/pdf"}, "author": [{"@type": "Person", "name": "Ajin Baby", "sameAs": ["https://orcid.org/0009-0007-6190-9516", "https://cloudandsre.com"]}], "codeRepository": "https://github.com/ajinb/mcp-task-reliability"}</script>
+<style>:root{--bg:#fdfdfc;--fg:#1c1c1a;--muted:#5d5d58;--rule:#e3e2dd;--accent:#0b5cad;--code:#f1f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e8e6e1;--muted:#a3a19b;--rule:#2e2d2a;--accent:#7ab4f0;--code:#22211f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .6rem}
+h2{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .6rem}
+a{color:var(--accent)}
+.meta,.note,.crumb,footer,.links{font-family:system-ui,sans-serif;font-size:.9rem}
+.meta{color:var(--muted);margin:0 0 1rem}
+.authors{font-size:1.05rem;margin:0 0 .2rem}
+.note{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none;margin:1.2rem 0}
+.links a{font-weight:600}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre{background:var(--code);padding:1rem;overflow-x:auto;font:.8rem/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.kw{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+ul.papers{list-style:none;padding:0}
+ul.papers li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+ul.papers li a.t{font-size:1.1rem;font-weight:600;text-decoration:none}
+ul.papers p{margin:.3rem 0 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted)}</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">← Research</a></p>
+<h1>Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks</h1>
+<p class="authors">Ajin Baby</p>
+<p class="meta">03 September 2026 · v0.1</p>
+<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>
+<ul class="links"><li><a href="stateless-protocol-stateful-problem.pdf">PDF</a></li><li><a href="https://cloudandsre.com/research/stateless-protocol-stateful-problem/">Read on cloudandsre.com</a></li><li><a href="https://github.com/ajinb/mcp-task-reliability">Code: mcp-task-reliability</a></li></ul>
+<h2>Abstract</h2>
+<p>The 2026-07-28 Model Context Protocol release candidate removed the <code>initialize</code>/<code>initialized</code> handshake and the <code>Mcp-Session-Id</code> header, making the protocol core stateless so that any request can land on any server instance. This is a good trade — servers become deployable on serverless and edge infrastructure — but statelessness does not delete state, it relocates it. The Tasks extension carries what remains: a server may answer a long-running request with a durable task handle that the client drives through <code>tasks/get</code>, <code>tasks/update</code> and <code>tasks/cancel</code>. The extension specifies the lifecycle carefully and the <em>operational policy</em> not at all, and the project's own 2026 roadmap says so, naming retry semantics on transient failure and result-retention expiry as lifecycle gaps still to close. This paper is one opinionated, measured set of answers to that gap. We contribute (1) a <strong>reference policy layer</strong> — failure classification into transient/permanent/poison, restart triage for in-flight work, deadline/orphan/expiry reaping, and client-side adaptive polling that treats the server's interval hint as a floor; and (2) a <strong>measured study</strong> (E1–E4, deterministic, offline). The study finds: a non-durable store honours 0% of issued handles across a restart against SQLite's 100%, with in-flight work triaged rather than dropped; the poll cost/staleness frontier is <strong>governed by task duration, not by policy</strong> — backoff to a 30 s ceiling saves under 5% of polls on a one-minute task while costing 5.4× the staleness, and saves 86% of them on a thirty-minute task while costing 1.3% of its duration, which is precisely why the extension's <code>pollIntervalMs</code> hint is load-bearing rather than advisory, since the client cannot know its own duration class; defaulting unrecognised errors to transient, as most retry libraries do, doubles attempt volume and manufactures 60 dead-letter entries per 100 failures for <em>zero</em> additional recovered work when unknowns are not in fact retryable, and only breaks even once most of them are; and, finally, client backoff and server orphan reclamation are <strong>the same number viewed from two sides</strong> — a client following the extension's own advice to back off is cancelled mid-flight by a server reading silence as abandonment, whenever the client's maximum poll gap exceeds the server's orphan window, a cross-party invariant that neither side can check alone and that no part of the specification states.</p>
+<p class="kw"><strong>Keywords:</strong> Model Context Protocol, MCP, agentic infrastructure, durable execution, retry semantics, task lifecycle, reliability, site reliability engineering</p>
+<h2>Cite</h2>
+<pre>@techreport{baby2026stateless,
+  title       = {Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks},
+  author      = {Ajin Baby},
+  year        = {2026},
+  institution = {cloudandsre.com},
+  type        = {Preprint},
+  url         = {https://cloudandsre.com/research/stateless-protocol-stateful-problem/}
+}</pre>
+<footer>Ajin Baby · <a href="https://cloudandsre.com/research/">cloudandsre.com/research</a> · <a href="https://github.com/ajinb/research">source</a> · <a href="https://orcid.org/0009-0007-6190-9516">ORCID</a></footer>
+</main>
+</body>
+</html>

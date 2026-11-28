@@ -1,0 +1,5 @@
+# Papers mirrored from cloudandsre.com/research — one slug per line.
+# The slug is the file name in the site repo's src/content/research/.
+incident-derived-regression-testing
+stateless-protocol-stateful-problem
+stable-by-design-remediation-loops

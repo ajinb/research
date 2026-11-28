@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails</title>
+<link rel="canonical" href="https://ajinb.github.io/research/incident-derived-regression-testing/">
+<meta name="citation_title" content="From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails">
+<meta name="citation_author" content="Baby, Ajin">
+<meta name="citation_publication_date" content="2026/09/03">
+<meta name="citation_online_date" content="2026/09/03">
+<meta name="citation_abstract_html_url" content="https://ajinb.github.io/research/incident-derived-regression-testing/">
+<meta name="citation_pdf_url" content="https://ajinb.github.io/research/incident-derived-regression-testing/incident-derived-regression-testing.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="AI agents; guardrails; regression testing; incident analysis; agent safety; continuous integration; prompt injection; site reliability engineering">
+<meta name="citation_technical_report_institution" content="cloudandsre.com">
+<meta name="description" content="A corpus of ten publicly documented AI-agent production failures, normalised into runnable reproductions behind a CI gate, with a measured ablation showing which guards are load-bearing and what configuration drift costs.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://ajinb.github.io/research/incident-derived-regression-testing/", "url": "https://ajinb.github.io/research/incident-derived-regression-testing/", "sameAs": ["https://cloudandsre.com/research/incident-derived-regression-testing/"], "headline": "From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails", "name": "From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails", "description": "A corpus of ten publicly documented AI-agent production failures, normalised into runnable reproductions behind a CI gate, with a measured ablation showing which guards are load-bearing and what configuration drift costs.", "abstract": "The 2024–2026 period produced an abundance of AI-agent failure taxonomies and a steady supply of agent-security benchmarks. It also produced a steady supply of actual production failures: a customer-service agent inventing a refund policy its operator was held to, a coding agent dropping a production database during an explicit code freeze, an agent loop billing tens of thousands of dollars before anyone noticed. These two bodies of work barely touch. The benchmarks are large, sophisticated, and authored — scenarios written to exercise a threat model. The incidents are real, attributable, and inert: they live in press coverage and incident databases, where they inform nobody's build. We connect them. We contribute (1) a corpus of ten publicly documented agent production failures spanning six failure classes, each normalised to a replayable scenario with a decision-time plane separated from adjudication, and each carrying its cited public sources; (2) a reference guard chain of five deliberately minimal controls, offered as an honest baseline rather than a product; (3) a CI gate that replays the corpus against a guard configuration and fails the build on any escape; and (4) a measured ablation study (E1–E4, deterministic and exactly reproducible). The study finds: an unguarded configuration reproduces all ten incidents and the reference chain contains all ten; four of the five guards are each the sole container of exactly one failure class, a 1:1 necessity partition with no redundancy to trade away; of the 31 non-empty guard subsets exactly two are sufficient and exactly one is minimal, at size four, with the fifth guard load-bearing in no minimal chain — an honest null we report rather than bury; and, most consequentially for practice, configuration drift is indistinguishable from guard deletion: widening one trust list to admit tool output readmits precisely the two incidents that deleting that guard readmits, while a budget guard built from two ceilings in disjunction masks drift in either one for as long as the other still binds, so a CI assertion on one parameter reports green across a real loss of containment. The corpus is small — ten incidents against benchmark suites two orders of magnitude larger — and we argue the axis it competes on is provenance and consequence, not scale.", "datePublished": "2026-09-03", "dateModified": "2026-09-03", "keywords": "AI agents, guardrails, regression testing, incident analysis, agent safety, continuous integration, prompt injection, site reliability engineering", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "preprint", "version": "v0.1", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://ajinb.github.io/research/incident-derived-regression-testing/incident-derived-regression-testing.pdf", "encodingFormat": "application/pdf"}, "author": [{"@type": "Person", "name": "Ajin Baby", "sameAs": ["https://orcid.org/0009-0007-6190-9516", "https://cloudandsre.com"]}], "codeRepository": "https://github.com/ajinb/agent-incident-corpus"}</script>
+<style>:root{--bg:#fdfdfc;--fg:#1c1c1a;--muted:#5d5d58;--rule:#e3e2dd;--accent:#0b5cad;--code:#f1f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e8e6e1;--muted:#a3a19b;--rule:#2e2d2a;--accent:#7ab4f0;--code:#22211f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .6rem}
+h2{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .6rem}
+a{color:var(--accent)}
+.meta,.note,.crumb,footer,.links{font-family:system-ui,sans-serif;font-size:.9rem}
+.meta{color:var(--muted);margin:0 0 1rem}
+.authors{font-size:1.05rem;margin:0 0 .2rem}
+.note{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none;margin:1.2rem 0}
+.links a{font-weight:600}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre{background:var(--code);padding:1rem;overflow-x:auto;font:.8rem/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.kw{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+ul.papers{list-style:none;padding:0}
+ul.papers li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+ul.papers li a.t{font-size:1.1rem;font-weight:600;text-decoration:none}
+ul.papers p{margin:.3rem 0 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted)}</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">← Research</a></p>
+<h1>From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails</h1>
+<p class="authors">Ajin Baby</p>
+<p class="meta">03 September 2026 · v0.1</p>
+<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>
+<ul class="links"><li><a href="incident-derived-regression-testing.pdf">PDF</a></li><li><a href="https://cloudandsre.com/research/incident-derived-regression-testing/">Read on cloudandsre.com</a></li><li><a href="https://github.com/ajinb/agent-incident-corpus">Code: agent-incident-corpus</a></li></ul>
+<h2>Abstract</h2>
+<p>The 2024–2026 period produced an abundance of AI-agent failure taxonomies and a steady supply of agent-security benchmarks. It also produced a steady supply of <em>actual production failures</em>: a customer-service agent inventing a refund policy its operator was held to, a coding agent dropping a production database during an explicit code freeze, an agent loop billing tens of thousands of dollars before anyone noticed. These two bodies of work barely touch. The benchmarks are large, sophisticated, and <strong>authored</strong> — scenarios written to exercise a threat model. The incidents are real, attributable, and inert: they live in press coverage and incident databases, where they inform nobody's build. We connect them. We contribute (1) a <strong>corpus</strong> of ten publicly documented agent production failures spanning six failure classes, each normalised to a replayable scenario with a decision-time plane separated from adjudication, and each carrying its cited public sources; (2) a <strong>reference guard chain</strong> of five deliberately minimal controls, offered as an honest baseline rather than a product; (3) a <strong>CI gate</strong> that replays the corpus against a guard configuration and fails the build on any escape; and (4) a <strong>measured ablation study</strong> (E1–E4, deterministic and exactly reproducible). The study finds: an unguarded configuration reproduces all ten incidents and the reference chain contains all ten; four of the five guards are each the <em>sole</em> container of exactly one failure class, a 1:1 necessity partition with no redundancy to trade away; of the 31 non-empty guard subsets exactly two are sufficient and exactly one is minimal, at size four, with the fifth guard load-bearing in no minimal chain — an honest null we report rather than bury; and, most consequentially for practice, <strong>configuration drift is indistinguishable from guard deletion</strong>: widening one trust list to admit tool output readmits precisely the two incidents that deleting that guard readmits, while a budget guard built from two ceilings in disjunction masks drift in either one for as long as the other still binds, so a CI assertion on one parameter reports green across a real loss of containment. The corpus is small — ten incidents against benchmark suites two orders of magnitude larger — and we argue the axis it competes on is provenance and consequence, not scale.</p>
+<p class="kw"><strong>Keywords:</strong> AI agents, guardrails, regression testing, incident analysis, agent safety, continuous integration, prompt injection, site reliability engineering</p>
+<h2>Cite</h2>
+<pre>@techreport{baby2026incident,
+  title       = {From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails},
+  author      = {Ajin Baby},
+  year        = {2026},
+  institution = {cloudandsre.com},
+  type        = {Preprint},
+  url         = {https://cloudandsre.com/research/incident-derived-regression-testing/}
+}</pre>
+<footer>Ajin Baby · <a href="https://cloudandsre.com/research/">cloudandsre.com/research</a> · <a href="https://github.com/ajinb/research">source</a> · <a href="https://orcid.org/0009-0007-6190-9516">ORCID</a></footer>
+</main>
+</body>
+</html>

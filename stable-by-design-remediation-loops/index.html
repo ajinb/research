@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops</title>
+<link rel="canonical" href="https://ajinb.github.io/research/stable-by-design-remediation-loops/">
+<meta name="citation_title" content="Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops">
+<meta name="citation_author" content="Baby, Ajin">
+<meta name="citation_publication_date" content="2026/09/01">
+<meta name="citation_online_date" content="2026/09/01">
+<meta name="citation_abstract_html_url" content="https://ajinb.github.io/research/stable-by-design-remediation-loops/">
+<meta name="citation_pdf_url" content="https://ajinb.github.io/research/stable-by-design-remediation-loops/stable-by-design-remediation-loops.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="self-healing infrastructure; control theory; feedback stability; autonomous remediation; AIOps; oscillation; hysteresis; site reliability engineering">
+<meta name="citation_technical_report_institution" content="cloudandsre.com">
+<meta name="description" content="Self-healing systems fail as loops, not decisions. A control-theoretic model of AI remediation, its instability modes, and the constructs that settle them — measured.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://ajinb.github.io/research/stable-by-design-remediation-loops/", "url": "https://ajinb.github.io/research/stable-by-design-remediation-loops/", "sameAs": ["https://cloudandsre.com/research/stable-by-design-remediation-loops/"], "headline": "Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops", "name": "Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops", "description": "Self-healing systems fail as loops, not decisions. A control-theoretic model of AI remediation, its instability modes, and the constructs that settle them — measured.", "abstract": "\"Self-healing\" infrastructure—systems that detect degradation and remediate it autonomously—is increasingly driven by AI agents that decide what corrective action to take. The reliability conversation around these systems focuses on whether each individual decision is correct. We argue this misses the more dangerous failure class: a remediation system is a closed feedback loop, and feedback loops can be individually-correct yet collectively unstable—oscillating (scale up, then down, then up), overshooting (over-remediating), or running away (positive feedback amplifying the very problem it attacks). Control theory has well-developed tools for exactly these phenomena, and they have been applied to deterministic autoscalers, where hysteresis and cooling periods are standard. But AI-driven remediation introduces a controller that is probabilistic, has variable and large dead-time (reasoning latency), and is frequently one of several agents acting on shared actuators—conditions under which classical stability intuitions break. We provide a control-theoretic account of AI-driven self-healing loops that treats the agent's own decision latency as dead time in the loop; control-theoretic analyses of autoscalers and of LLM agents exist, but not of that combination. We contribute (1) a model of the Remediation Control Loop (RCL) and a taxonomy of its instability modes (oscillation, overshoot, runaway, loop interaction); (2) stability-oriented design constructs—hysteresis gates, action damping, settling-time cooldowns, dead-time-aware gating, and a loop-interaction matrix—with informal stability conditions adapted to a probabilistic controller; and (3) a simulation study measuring oscillation, overshoot, settling time, and MTTR with and without these constructs. The study confirms the framework's three hypotheses: at fixed gain, growing dead-time alone flips a stable loop (1/20 runs oscillating, MTTR ≈ 15 steps) into rail-to-rail oscillation that never settles (20/20 runs at 4× the dead-time); hysteresis and damping alone do not repair a dead-time-driven instability, while the temporal constructs do—and dead-time-aware gating restores stability at roughly one-third the MTTR cost of a fixed cooldown (≈40 vs. ≈117 steps) because it adapts its hold to the controller's actual dead-time; and two individually-stable loops sharing an actuator destabilize each other until an actuator mutex held through the correction's settling window restores single-loop behavior. A fourth sweep maps the frontier itself: the settle/diverge boundary follows a delay–gain product law — the critical product g·L stays within 1.35–1.8 across a 6× gain range, where L is dead-time plus sensor delay — the deterministic boundary is one dead-time step wide, and controller stochasticity does not shift it so much as blur it into an unreliable band in both directions, motivating an explicit engineering margin (g·L ≤ 1.2) at which every sampled configuration settled at every stochasticity level. The thesis: self-healing systems must be stable by design, not merely correct per decision, and control theory is the right lens—suitably adapted to an LLM-in-the-loop controller.", "datePublished": "2026-09-01", "dateModified": "2026-09-21", "keywords": "self-healing infrastructure, control theory, feedback stability, autonomous remediation, AIOps, oscillation, hysteresis, site reliability engineering", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "preprint", "version": "v0.3.1", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://ajinb.github.io/research/stable-by-design-remediation-loops/stable-by-design-remediation-loops.pdf", "encodingFormat": "application/pdf"}, "author": [{"@type": "Person", "name": "Ajin Baby", "sameAs": ["https://orcid.org/0009-0007-6190-9516", "https://cloudandsre.com"]}], "codeRepository": "https://github.com/ajinb/remediation-stability-sim"}</script>
+<style>:root{--bg:#fdfdfc;--fg:#1c1c1a;--muted:#5d5d58;--rule:#e3e2dd;--accent:#0b5cad;--code:#f1f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e8e6e1;--muted:#a3a19b;--rule:#2e2d2a;--accent:#7ab4f0;--code:#22211f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .6rem}
+h2{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .6rem}
+a{color:var(--accent)}
+.meta,.note,.crumb,footer,.links{font-family:system-ui,sans-serif;font-size:.9rem}
+.meta{color:var(--muted);margin:0 0 1rem}
+.authors{font-size:1.05rem;margin:0 0 .2rem}
+.note{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none;margin:1.2rem 0}
+.links a{font-weight:600}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre{background:var(--code);padding:1rem;overflow-x:auto;font:.8rem/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.kw{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+ul.papers{list-style:none;padding:0}
+ul.papers li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+ul.papers li a.t{font-size:1.1rem;font-weight:600;text-decoration:none}
+ul.papers p{margin:.3rem 0 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted)}</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">← Research</a></p>
+<h1>Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops</h1>
+<p class="authors">Ajin Baby</p>
+<p class="meta">01 September 2026 · v0.3.1 · updated 21 September 2026</p>
+<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>
+<ul class="links"><li><a href="stable-by-design-remediation-loops.pdf">PDF</a></li><li><a href="https://cloudandsre.com/research/stable-by-design-remediation-loops/">Read on cloudandsre.com</a></li><li><a href="https://github.com/ajinb/remediation-stability-sim">Code: remediation-stability-sim</a></li></ul>
+<h2>Abstract</h2>
+<p>"Self-healing" infrastructure—systems that detect degradation and remediate it autonomously—is increasingly driven by AI agents that decide <em>what</em> corrective action to take. The reliability conversation around these systems focuses on whether each individual decision is correct. We argue this misses the more dangerous failure class: a remediation system is a <strong>closed feedback loop</strong>, and feedback loops can be individually-correct yet <em>collectively unstable</em>—oscillating (scale up, then down, then up), overshooting (over-remediating), or running away (positive feedback amplifying the very problem it attacks). Control theory has well-developed tools for exactly these phenomena, and they have been applied to deterministic autoscalers, where hysteresis and cooling periods are standard. But AI-driven remediation introduces a controller that is <strong>probabilistic, has variable and large dead-time (reasoning latency), and is frequently one of several agents acting on shared actuators</strong>—conditions under which classical stability intuitions break. We provide a control-theoretic account of AI-driven self-healing loops that treats the agent's own decision latency as dead time in the loop; control-theoretic analyses of autoscalers and of LLM agents exist, but not of that combination. We contribute (1) a model of the <strong>Remediation Control Loop (RCL)</strong> and a taxonomy of its instability modes (oscillation, overshoot, runaway, loop interaction); (2) stability-oriented design constructs—<strong>hysteresis gates, action damping, settling-time cooldowns, dead-time-aware gating, and a loop-interaction matrix</strong>—with informal stability conditions adapted to a probabilistic controller; and (3) a simulation study measuring oscillation, overshoot, settling time, and MTTR with and without these constructs. The study confirms the framework's three hypotheses: at fixed gain, growing dead-time alone flips a stable loop (1/20 runs oscillating, MTTR ≈ 15 steps) into rail-to-rail oscillation that never settles (20/20 runs at 4× the dead-time); hysteresis and damping alone do not repair a dead-time-driven instability, while the temporal constructs do—and <strong>dead-time-aware gating restores stability at roughly one-third the MTTR cost of a fixed cooldown</strong> (≈40 vs. ≈117 steps) because it adapts its hold to the controller's actual dead-time; and two individually-stable loops sharing an actuator destabilize each other until an actuator mutex held through the correction's settling window restores single-loop behavior. A fourth sweep maps the frontier itself: the settle/diverge boundary follows a <strong>delay–gain product law</strong> — the critical product g·L stays within 1.35–1.8 across a 6× gain range, where L is dead-time plus sensor delay — the deterministic boundary is one dead-time step wide, and controller stochasticity does not shift it so much as <strong>blur it into an unreliable band in both directions</strong>, motivating an explicit engineering margin (g·L ≤ 1.2) at which every sampled configuration settled at every stochasticity level. The thesis: self-healing systems must be <strong>stable by design</strong>, not merely correct per decision, and control theory is the right lens—suitably adapted to an LLM-in-the-loop controller.</p>
+<p class="kw"><strong>Keywords:</strong> self-healing infrastructure, control theory, feedback stability, autonomous remediation, AIOps, oscillation, hysteresis, site reliability engineering</p>
+<h2>Cite</h2>
+<pre>@techreport{baby2026stable,
+  title       = {Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops},
+  author      = {Ajin Baby},
+  year        = {2026},
+  institution = {cloudandsre.com},
+  type        = {Preprint},
+  url         = {https://cloudandsre.com/research/stable-by-design-remediation-loops/}
+}</pre>
+<footer>Ajin Baby · <a href="https://cloudandsre.com/research/">cloudandsre.com/research</a> · <a href="https://github.com/ajinb/research">source</a> · <a href="https://orcid.org/0009-0007-6190-9516">ORCID</a></footer>
+</main>
+</body>
+</html>
