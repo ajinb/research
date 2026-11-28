@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators</title>
+<link rel="canonical" href="https://ajinb.github.io/research/error-budgets-for-autonomy/">
+<meta name="citation_title" content="Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators">
+<meta name="citation_author" content="Baby, Ajin">
+<meta name="citation_publication_date" content="2026/09/01">
+<meta name="citation_online_date" content="2026/09/01">
+<meta name="citation_abstract_html_url" content="https://ajinb.github.io/research/error-budgets-for-autonomy/">
+<meta name="citation_pdf_url" content="https://ajinb.github.io/research/error-budgets-for-autonomy/error-budgets-for-autonomy.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="autonomous operations; error budgets; SLO; agent governance; authority management; AIOps; site reliability engineering">
+<meta name="citation_technical_report_institution" content="cloudandsre.com">
+<meta name="description" content="Transplanting SRE error-budget semantics onto agent authority: a blast-radius-weighted budget and an asymmetric authority ladder, with a measured simulation study.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://ajinb.github.io/research/error-budgets-for-autonomy/", "url": "https://ajinb.github.io/research/error-budgets-for-autonomy/", "sameAs": ["https://cloudandsre.com/research/error-budgets-for-autonomy/"], "headline": "Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators", "name": "Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators", "description": "Transplanting SRE error-budget semantics onto agent authority: a blast-radius-weighted budget and an asymmetric authority ladder, with a measured simulation study.", "abstract": "AI operators are being granted authority over production infrastructure—restarting services, scaling fleets, rolling back deployments. The emerging runtime-governance literature gates that authority per action (pricing side-effects against reserve capital, enforcing policies on execution paths) or per static tier (fixed oversight levels). Both are point-in-time controls: they ask whether this action is permissible now, and neither adjusts an operator's standing authority in response to its measured track record. Site reliability engineering solved the structurally identical problem for software releases two decades ago with the error budget: a quantified reliability allowance whose exhaustion automatically throttles risk-taking. We transplant error-budget semantics to autonomous authority. We contribute (1) Autonomy SLOs and the Autonomy Error Budget (AEB)—a per-action-class budget that wrong or harmful actions burn in proportion to their blast radius, not merely their count; (2) the Authority Ladder, a formal autonomous→supervised→advisory→disabled state machine with deliberately asymmetric transitions (demote fast on budget burn, promote slowly on sustained evidence) and burn-rate alerting on authority itself; (3) composition semantics with per-action governance—effective authority = min(per-action gate, budget-derived authority)—making the budget the longitudinal layer above existing point-in-time gates; and (4) a measured simulation study (companion library autonomy-budget, 20 seeds per cell) confirming all three hypotheses: static tiers are U-shaped in cost across operator reliability while budget-governed authority tracks a full-knowledge oracle within 9% at both extremes—3.9× cheaper than a static-autonomous tier under a silent step degradation; burn-rate demotion detects silent degradation 2.7–5.1× faster than monthly track-record review, with latency set by action volume and budget geometry rather than review cadence; and the fast-down/slow-up asymmetry is load-bearing—a symmetric variant oscillates (16 vs 1.4 authority transitions) and more than doubles realized harm under 2% adjudication noise. The study also surfaced two budget-semantics rules the framework now carries: the allowance must be denominated in expected action volume, and supervised-mode wrongness feeds promotion evidence, not the budget. A fourth experiment prices the budget's own data plane: a constant adjudication lag shifts detection latency by exactly the added lag, seed for seed, and leaves the fast-burn alert's ~40 h advantage over window exhaustion intact — adjudication freshness is itself a governance SLO. Version 0.3.1 corrects four problems found on re-checking the study, including this experiment's jitter result; see the Correction section. The thesis: autonomy is not a configuration setting; it is a budgeted resource, earned and spent against measured reliability.", "datePublished": "2026-09-01", "dateModified": "2026-11-28", "keywords": "autonomous operations, error budgets, SLO, agent governance, authority management, AIOps, site reliability engineering", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "preprint", "version": "v0.3.1", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://ajinb.github.io/research/error-budgets-for-autonomy/error-budgets-for-autonomy.pdf", "encodingFormat": "application/pdf"}, "author": [{"@type": "Person", "name": "Ajin Baby", "sameAs": ["https://orcid.org/0009-0007-6190-9516", "https://cloudandsre.com"]}], "codeRepository": "https://github.com/ajinb/autonomy-budget"}</script>
+<style>:root{--bg:#fdfdfc;--fg:#1c1c1a;--muted:#5d5d58;--rule:#e3e2dd;--accent:#0b5cad;--code:#f1f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e8e6e1;--muted:#a3a19b;--rule:#2e2d2a;--accent:#7ab4f0;--code:#22211f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .6rem}
+h2{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .6rem}
+a{color:var(--accent)}
+.meta,.note,.crumb,footer,.links{font-family:system-ui,sans-serif;font-size:.9rem}
+.meta{color:var(--muted);margin:0 0 1rem}
+.authors{font-size:1.05rem;margin:0 0 .2rem}
+.note{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none;margin:1.2rem 0}
+.links a{font-weight:600}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre{background:var(--code);padding:1rem;overflow-x:auto;font:.8rem/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.kw{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+ul.papers{list-style:none;padding:0}
+ul.papers li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+ul.papers li a.t{font-size:1.1rem;font-weight:600;text-decoration:none}
+ul.papers p{margin:.3rem 0 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted)}</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">← Research</a></p>
+<h1>Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators</h1>
+<p class="authors">Ajin Baby</p>
+<p class="meta">01 September 2026 · v0.3.1 · updated 28 November 2026</p>
+<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>
+<ul class="links"><li><a href="error-budgets-for-autonomy.pdf">PDF</a></li><li><a href="https://cloudandsre.com/research/error-budgets-for-autonomy/">Read on cloudandsre.com</a></li><li><a href="https://github.com/ajinb/autonomy-budget">Code: autonomy-budget</a></li></ul>
+<h2>Abstract</h2>
+<p>AI operators are being granted authority over production infrastructure—restarting services, scaling fleets, rolling back deployments. The emerging runtime-governance literature gates that authority <em>per action</em> (pricing side-effects against reserve capital, enforcing policies on execution paths) or <em>per static tier</em> (fixed oversight levels). Both are point-in-time controls: they ask whether <em>this</em> action is permissible <em>now</em>, and neither adjusts an operator's standing authority in response to its measured track record. Site reliability engineering solved the structurally identical problem for software releases two decades ago with the <strong>error budget</strong>: a quantified reliability allowance whose exhaustion automatically throttles risk-taking. We transplant error-budget semantics to autonomous authority. We contribute (1) <strong>Autonomy SLOs</strong> and the <strong>Autonomy Error Budget (AEB)</strong>—a per-action-class budget that wrong or harmful actions burn in proportion to their blast radius, not merely their count; (2) the <strong>Authority Ladder</strong>, a formal autonomous→supervised→advisory→disabled state machine with deliberately asymmetric transitions (demote fast on budget burn, promote slowly on sustained evidence) and burn-rate alerting on authority itself; (3) composition semantics with per-action governance—<code>effective authority = min(per-action gate, budget-derived authority)</code>—making the budget the <em>longitudinal</em> layer above existing point-in-time gates; and (4) a <strong>measured simulation study</strong> (companion library <code>autonomy-budget</code>, 20 seeds per cell) confirming all three hypotheses: static tiers are U-shaped in cost across operator reliability while budget-governed authority tracks a full-knowledge oracle within 9% at both extremes—3.9× cheaper than a static-autonomous tier under a silent step degradation; burn-rate demotion detects silent degradation 2.7–5.1× faster than monthly track-record review, with latency set by action volume and budget geometry rather than review cadence; and the fast-down/slow-up asymmetry is load-bearing—a symmetric variant oscillates (16 vs 1.4 authority transitions) and more than doubles realized harm under 2% adjudication noise. The study also surfaced two budget-semantics rules the framework now carries: the allowance must be denominated in expected action volume, and supervised-mode wrongness feeds promotion evidence, not the budget. A fourth experiment prices the budget's own data plane: a <strong>constant</strong> adjudication lag shifts detection latency by exactly the added lag, seed for seed, and leaves the fast-burn alert's ~40 h advantage over window exhaustion intact — adjudication freshness is itself a governance SLO. Version 0.3.1 corrects four problems found on re-checking the study, including this experiment's jitter result; see the Correction section. The thesis: autonomy is not a configuration setting; it is a budgeted resource, earned and spent against measured reliability.</p>
+<p class="kw"><strong>Keywords:</strong> autonomous operations, error budgets, SLO, agent governance, authority management, AIOps, site reliability engineering</p>
+<h2>Cite</h2>
+<pre>@techreport{baby2026error,
+  title       = {Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators},
+  author      = {Ajin Baby},
+  year        = {2026},
+  institution = {cloudandsre.com},
+  type        = {Preprint},
+  url         = {https://cloudandsre.com/research/error-budgets-for-autonomy/}
+}</pre>
+<footer>Ajin Baby · <a href="https://cloudandsre.com/research/">cloudandsre.com/research</a> · <a href="https://github.com/ajinb/research">source</a> · <a href="https://orcid.org/0009-0007-6190-9516">ORCID</a></footer>
+</main>
+</body>
+</html>

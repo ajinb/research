@@ -11,8 +11,9 @@ infrastructure, agent reliability, and the Model Context Protocol.
 | [Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks](https://ajinb.github.io/research/stateless-protocol-stateful-problem/) | 2026-09 · v0.1 | [PDF](stateless-protocol-stateful-problem/stateless-protocol-stateful-problem.pdf) | [`mcp-task-reliability`](https://github.com/ajinb/mcp-task-reliability) |
 | [From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails](https://ajinb.github.io/research/incident-derived-regression-testing/) | 2026-09 · v0.1 | [PDF](incident-derived-regression-testing/incident-derived-regression-testing.pdf) | [`agent-incident-corpus`](https://github.com/ajinb/agent-incident-corpus) |
 | [Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops](https://ajinb.github.io/research/stable-by-design-remediation-loops/) | 2026-09 · v0.3.1 | [PDF](stable-by-design-remediation-loops/stable-by-design-remediation-loops.pdf) | [`remediation-stability-sim`](https://github.com/ajinb/remediation-stability-sim) |
+| [Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators](https://ajinb.github.io/research/error-budgets-for-autonomy/) | 2026-09 · v0.3.1 | [PDF](error-budgets-for-autonomy/error-budgets-for-autonomy.pdf) | [`autonomy-budget`](https://github.com/ajinb/autonomy-budget) |
 
-All three are **preprints, not peer reviewed**. Every measured result reproduces from the
+All four are **preprints, not peer reviewed**. Every measured result reproduces from the
 companion repository, and each repository's test suite pins the published results.
 
 ## Cite
@@ -43,6 +44,15 @@ companion repository, and each repository's test suite pins the published result
   institution = {cloudandsre.com},
   type        = {Preprint},
   url         = {https://cloudandsre.com/research/stable-by-design-remediation-loops/}
+}
+
+@techreport{baby2026error,
+  title       = {Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators},
+  author      = {Ajin Baby},
+  year        = {2026},
+  institution = {cloudandsre.com},
+  type        = {Preprint},
+  url         = {https://cloudandsre.com/research/error-budgets-for-autonomy/}
 }
 ```
 
