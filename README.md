@@ -8,11 +8,11 @@ infrastructure, agent reliability, and the Model Context Protocol.
 
 | Paper | Date · version | Full text | Companion code |
 |---|---|---|---|
-| [What the Sandbox Would Have Blocked: Replaying Sandbox Policies over 147,000 Coding-Agent Runs](https://ajinb.github.io/research/sandbox-replay/) | 2026-12 · v1.0 | [PDF](sandbox-replay/sandbox-replay.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
-| [Reconstructed, Not Stale: A Context-Provenance Study of 958,000 Edits in 147,000 Coding-Agent Trajectories](https://ajinb.github.io/research/reconstructed-not-stale/) | 2026-12 · v1.0 | [PDF](reconstructed-not-stale/reconstructed-not-stale.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
-| [The Price of Persistence: Cost per Resolved Issue, the Failure Tax, and Value-Optimal Step Caps in 147,000 Coding-Agent Runs](https://ajinb.github.io/research/price-of-persistence/) | 2026-12 · v1.0 | [PDF](price-of-persistence/price-of-persistence.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
-| [Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs](https://ajinb.github.io/research/context-reuse-eviction/) | 2026-12 · v1.0 | [PDF](context-reuse-eviction/context-reuse-eviction.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
-| [Audit Slices: How Much of a Coding-Agent Trace a Reviewer Must Read, and How Often There Is Nothing to Read](https://ajinb.github.io/research/audit-slices/) | 2026-12 · v1.0 | [PDF](audit-slices/audit-slices.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
+| [What the Sandbox Would Have Blocked: Replaying Sandbox Policies over 147,000 Coding-Agent Runs](https://ajinb.github.io/research/sandbox-replay/) | 2026-12 · v1.1 | [PDF](sandbox-replay/sandbox-replay.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
+| [Reconstructed, Not Stale: A Context-Provenance Study of 958,000 Edits in 147,000 Coding-Agent Trajectories](https://ajinb.github.io/research/reconstructed-not-stale/) | 2026-12 · v1.1 | [PDF](reconstructed-not-stale/reconstructed-not-stale.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
+| [The Price of Persistence: Cost per Resolved Issue, the Failure Tax, and Value-Optimal Step Caps in 147,000 Coding-Agent Runs](https://ajinb.github.io/research/price-of-persistence/) | 2026-12 · v1.1 | [PDF](price-of-persistence/price-of-persistence.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
+| [Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs](https://ajinb.github.io/research/context-reuse-eviction/) | 2026-12 · v1.1 | [PDF](context-reuse-eviction/context-reuse-eviction.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
+| [Audit Slices: How Much of a Coding-Agent Trace a Reviewer Must Read](https://ajinb.github.io/research/audit-slices/) | 2026-12 · v1.1 | [PDF](audit-slices/audit-slices.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
 | [Stateless Protocol, Stateful Problem: Durability, Retry, and Retention Policy for MCP Tasks](https://ajinb.github.io/research/stateless-protocol-stateful-problem/) | 2026-09 · v0.1 | [PDF](stateless-protocol-stateful-problem/stateless-protocol-stateful-problem.pdf) | [`mcp-task-reliability`](https://github.com/ajinb/mcp-task-reliability) |
 | [From Incident to Failing Build: Incident-Derived Regression Testing for AI-Agent Guardrails](https://ajinb.github.io/research/incident-derived-regression-testing/) | 2026-09 · v0.1 | [PDF](incident-derived-regression-testing/incident-derived-regression-testing.pdf) | [`agent-incident-corpus`](https://github.com/ajinb/agent-incident-corpus) |
 | [Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops](https://ajinb.github.io/research/stable-by-design-remediation-loops/) | 2026-09 · v0.3.1 | [PDF](stable-by-design-remediation-loops/stable-by-design-remediation-loops.pdf) | [`remediation-stability-sim`](https://github.com/ajinb/remediation-stability-sim) |
@@ -61,7 +61,7 @@ companion repository, and each repository's test suite pins the published result
 }
 
 @techreport{baby2026audit,
-  title       = {Audit Slices: How Much of a Coding-Agent Trace a Reviewer Must Read, and How Often There Is Nothing to Read},
+  title       = {Audit Slices: How Much of a Coding-Agent Trace a Reviewer Must Read},
   author      = {Ajin Baby},
   year        = {2026},
   institution = {cloudandsre.com},
