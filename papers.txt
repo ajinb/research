@@ -4,3 +4,8 @@ incident-derived-regression-testing
 stateless-protocol-stateful-problem
 stable-by-design-remediation-loops
 error-budgets-for-autonomy
+reconstructed-not-stale
+context-reuse-eviction
+price-of-persistence
+audit-slices
+sandbox-replay

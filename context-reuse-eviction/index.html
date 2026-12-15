@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs</title>
+<link rel="canonical" href="https://ajinb.github.io/research/context-reuse-eviction/">
+<meta name="citation_title" content="Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs">
+<meta name="citation_author" content="Baby, Ajin">
+<meta name="citation_publication_date" content="2026/12/14">
+<meta name="citation_online_date" content="2026/12/14">
+<meta name="citation_abstract_html_url" content="https://ajinb.github.io/research/context-reuse-eviction/">
+<meta name="citation_pdf_url" content="https://ajinb.github.io/research/context-reuse-eviction/context-reuse-eviction.pdf">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="context engineering; coding agents; context management; cache replacement; reuse distance; observation masking; agent trajectories; LLM agents">
+<meta name="citation_technical_report_institution" content="cloudandsre.com">
+<meta name="description" content="Coding agents reuse about 11% of the identifiers they read. LRU nears a clairvoyant policy at modest budgets; last-N masking does not, and admission rules depend on budget.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "@id": "https://ajinb.github.io/research/context-reuse-eviction/", "url": "https://ajinb.github.io/research/context-reuse-eviction/", "sameAs": ["https://cloudandsre.com/research/context-reuse-eviction/"], "headline": "Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs", "name": "Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs", "description": "Coding agents reuse about 11% of the identifiers they read. LRU nears a clairvoyant policy at modest budgets; last-N masking does not, and admission rules depend on budget.", "abstract": "An LLM agent's context window is a cache. Tool observations enter it, and the agent later reuses some of what they contain. Context-management methods decide what to keep: last-N observation masking, summarization, and dependency-based selection. They are usually judged by end-task accuracy on a few hundred runs. We take the systems view instead and treat a run as a reference stream. Every observation is an object of known size. Every later reuse of its content is a reference. We extract these streams from 147,110 real runs in two public corpora of coding-agent trajectories: 6.4 million observations and 11.5 million references. We then measure reuse distance and utilization, and replay the streams through classical replacement policies, from FIFO and LRU to a clairvoyant furthest-next-use policy. Five findings follow. (1) Agents use little of what they read. About 11% of the identifiers an observation brings into context are ever reused, and 75–83% of observation characters sit in lines from which nothing is reused. (2) Reuse is mostly immediate in one scaffold and mostly distant in the other. In SWE-agent half of all references are to the observation just returned. In OpenHands 81% reach further back, and a referenced observation stays in use over a median span of 8 steps. (3) Plain LRU is close to clairvoyant at modest budgets. With a 128,000-character budget, LRU loses 3.0% of distant references in OpenHands and essentially none in SWE-agent. (4) Last-N masking is a poor cache. Keeping the last ten observations loses 53% and 32% of distant references, more than LRU does with only 32,000 characters. (5) Admission rules are budget-dependent. Refusing to retain large outputs, chosen on one half of the tasks, closes 77% of the gap between LRU and the clairvoyant policy at a 32,000-character budget on the other half. The same rule triples the loss at 128,000 characters. We discuss what this means for context managers, and the tension with prefix caching, which penalizes any change to earlier context.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "keywords": "context engineering, coding agents, context management, cache replacement, reuse distance, observation masking, agent trajectories, LLM agents", "inLanguage": "en", "isAccessibleForFree": true, "learningResourceType": "preprint", "version": "v1.0", "associatedMedia": {"@type": "MediaObject", "contentUrl": "https://ajinb.github.io/research/context-reuse-eviction/context-reuse-eviction.pdf", "encodingFormat": "application/pdf"}, "author": [{"@type": "Person", "name": "Ajin Baby", "sameAs": ["https://orcid.org/0009-0007-6190-9516", "https://cloudandsre.com"]}], "codeRepository": "https://github.com/ajinb/trajectory-lab"}</script>
+<style>:root{--bg:#fdfdfc;--fg:#1c1c1a;--muted:#5d5d58;--rule:#e3e2dd;--accent:#0b5cad;--code:#f1f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#e8e6e1;--muted:#a3a19b;--rule:#2e2d2a;--accent:#7ab4f0;--code:#22211f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.2rem 0 .6rem}
+h2{font:600 .8rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2.2rem 0 .6rem}
+a{color:var(--accent)}
+.meta,.note,.crumb,footer,.links{font-family:system-ui,sans-serif;font-size:.9rem}
+.meta{color:var(--muted);margin:0 0 1rem}
+.authors{font-size:1.05rem;margin:0 0 .2rem}
+.note{border-left:3px solid var(--rule);padding:.2rem 0 .2rem .8rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding:0;list-style:none;margin:1.2rem 0}
+.links a{font-weight:600}
+code{font:.85em ui-monospace,Menlo,monospace;background:var(--code);padding:.05em .3em;border-radius:3px}
+pre{background:var(--code);padding:1rem;overflow-x:auto;font:.8rem/1.5 ui-monospace,Menlo,monospace;border-radius:4px}
+.kw{font-family:system-ui,sans-serif;font-size:.9rem;color:var(--muted)}
+ul.papers{list-style:none;padding:0}
+ul.papers li{padding:1.1rem 0;border-top:1px solid var(--rule)}
+ul.papers li a.t{font-size:1.1rem;font-weight:600;text-decoration:none}
+ul.papers p{margin:.3rem 0 0}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);color:var(--muted)}</style>
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../">← Research</a></p>
+<h1>Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs</h1>
+<p class="authors">Ajin Baby</p>
+<p class="meta">14 December 2026 · v1.0</p>
+<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>
+<ul class="links"><li><a href="context-reuse-eviction.pdf">PDF</a></li><li><a href="https://cloudandsre.com/research/context-reuse-eviction/">Read on cloudandsre.com</a></li><li><a href="https://github.com/ajinb/trajectory-lab">Code: trajectory-lab</a></li></ul>
+<h2>Abstract</h2>
+<p>An LLM agent's context window is a cache. Tool observations enter it, and the agent later reuses some of what they contain. Context-management methods decide what to keep: last-N observation masking, summarization, and dependency-based selection. They are usually judged by end-task accuracy on a few hundred runs. We take the systems view instead and treat a run as a <em>reference stream</em>. Every observation is an object of known size. Every later reuse of its content is a reference. We extract these streams from 147,110 real runs in two public corpora of coding-agent trajectories: 6.4 million observations and 11.5 million references. We then measure reuse distance and utilization, and replay the streams through classical replacement policies, from FIFO and LRU to a clairvoyant furthest-next-use policy. Five findings follow. <strong>(1) Agents use little of what they read.</strong> About 11% of the identifiers an observation brings into context are ever reused, and 75–83% of observation characters sit in lines from which nothing is reused. <strong>(2) Reuse is mostly immediate in one scaffold and mostly distant in the other.</strong> In SWE-agent half of all references are to the observation just returned. In OpenHands 81% reach further back, and a referenced observation stays in use over a median span of 8 steps. <strong>(3) Plain LRU is close to clairvoyant at modest budgets.</strong> With a 128,000-character budget, LRU loses 3.0% of distant references in OpenHands and essentially none in SWE-agent. <strong>(4) Last-N masking is a poor cache.</strong> Keeping the last ten observations loses 53% and 32% of distant references, more than LRU does with only 32,000 characters. <strong>(5) Admission rules are budget-dependent.</strong> Refusing to retain large outputs, chosen on one half of the tasks, closes 77% of the gap between LRU and the clairvoyant policy at a 32,000-character budget on the other half. The same rule triples the loss at 128,000 characters. We discuss what this means for context managers, and the tension with prefix caching, which penalizes any change to earlier context.</p>
+<p class="kw"><strong>Keywords:</strong> context engineering, coding agents, context management, cache replacement, reuse distance, observation masking, agent trajectories, LLM agents</p>
+<h2>Cite</h2>
+<pre>@techreport{baby2026context,
+  title       = {Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs},
+  author      = {Ajin Baby},
+  year        = {2026},
+  institution = {cloudandsre.com},
+  type        = {Preprint},
+  url         = {https://cloudandsre.com/research/context-reuse-eviction/}
+}</pre>
+<footer>Ajin Baby · <a href="https://cloudandsre.com/research/">cloudandsre.com/research</a> · <a href="https://github.com/ajinb/research">source</a> · <a href="https://orcid.org/0009-0007-6190-9516">ORCID</a></footer>
+</main>
+</body>
+</html>
