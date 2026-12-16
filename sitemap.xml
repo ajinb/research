@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ajinb.github.io/research/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://ajinb.github.io/research/sandbox-replay/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ajinb.github.io/research/reconstructed-not-stale/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://ajinb.github.io/research/price-of-persistence/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ajinb.github.io/research/context-reuse-eviction/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://ajinb.github.io/research/audit-slices/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ajinb.github.io/research/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://ajinb.github.io/research/stateless-protocol-stateful-problem/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://ajinb.github.io/research/incident-derived-regression-testing/</loc><lastmod>2026-09-03</lastmod></url>
   <url><loc>https://ajinb.github.io/research/stable-by-design-remediation-loops/</loc><lastmod>2026-09-21</lastmod></url>
