@@ -101,6 +101,20 @@ def bibtex(p: dict) -> str:
     last = meta["authors"][0].split()[-1].lower()
     key = f"{last}{year}{p['slug'].split('-')[0]}"
     # Identical to the entry cloudandsre.com prints, so citations converge on one record.
+    posted = meta.get("postedOn")
+    if meta.get("doi") and posted:
+        return (
+            f"@article{{{key},\n"
+            f"  title     = {{{meta['title']}}},\n"
+            f"  author    = {{{' and '.join(meta['authors'])}}},\n"
+            f"  journal   = {{Preprints}},\n"
+            f"  publisher = {{{posted['server']}}},\n"
+            f"  year      = {{{year}}},\n"
+            f"  doi       = {{{meta['doi']}}},\n"
+            f"  url       = {{{posted['url']}}},\n"
+            f"  note      = {{Preprint, {meta.get('version', '')}; not peer reviewed}}\n"
+            f"}}"
+        )
     return (
         f"@techreport{{{key},\n"
         f"  title       = {{{meta['title']}}},\n"
@@ -219,11 +233,24 @@ def render_paper(p: dict) -> str:
     if code.get("url"):
         links.append(f'<li><a href="{esc(code["url"])}">Code: {esc(code.get("label", code["url"]))}</a></li>')
 
+    posted_note = ""
+    posted = meta.get("postedOn")
+    if meta.get("doi") and posted:
+        doi_url = f"https://doi.org/{meta['doi']}"
+        ld["identifier"] = meta["doi"]
+        ld["sameAs"] += [doi_url, posted["url"]]
+        tags[-1] = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+        posted_note = (
+            f'\n<p class="note"><strong>Also on {esc(posted["server"])}.</strong> {esc(meta.get("version", ""))} of this paper '
+            f'is posted there with DOI <a href="{esc(doi_url)}">{esc(meta["doi"])}</a>. Please cite '
+            f'<a href="{esc(posted["url"])}">the {esc(posted["server"])} version</a>.</p>'
+        )
+
     body = f"""<p class="crumb"><a href="../">← Research</a></p>
 <h1>{esc(meta["title"])}</h1>
 <p class="authors">{esc(", ".join(meta["authors"]))}</p>
 <p class="meta">{date_line}</p>
-<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>
+<p class="note"><strong>Preprint — not peer reviewed.</strong> Self-published. Measured results are reproducible from the companion code.</p>{posted_note}
 <ul class="links">{"".join(links)}</ul>
 <h2>Abstract</h2>
 <p>{inline_md(p["abstract_md"])}</p>
@@ -280,7 +307,7 @@ infrastructure, agent reliability, and the Model Context Protocol.
 {chr(10).join(rows)}
 
 {_count_phrase(len(papers))} **{"preprints" if len(papers) != 1 else "a preprint"}, not peer reviewed**. Every measured result reproduces from the
-companion repository, and each repository's test suite pins the published results.
+companion repository.
 
 ## Cite
 
