@@ -107,7 +107,7 @@ def bibtex(p: dict) -> str:
             f"@article{{{key},\n"
             f"  title     = {{{meta['title']}}},\n"
             f"  author    = {{{' and '.join(meta['authors'])}}},\n"
-            f"  journal   = {{Preprints}},\n"
+            f"  journal   = {{{posted.get('journal', 'Preprints')}}},\n"
             f"  publisher = {{{posted['server']}}},\n"
             f"  year      = {{{year}}},\n"
             f"  doi       = {{{meta['doi']}}},\n"

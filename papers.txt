@@ -5,3 +5,5 @@ stateless-protocol-stateful-problem
 stable-by-design-remediation-loops
 error-budgets-for-autonomy
 context-reuse-eviction
+price-of-persistence
+audit-slices
