@@ -8,6 +8,7 @@ infrastructure, agent reliability, and the Model Context Protocol.
 
 | Paper | Date · version | Full text | Companion code |
 |---|---|---|---|
+| [What the Sandbox Would Have Blocked: Replaying Sandbox Policies over 147,000 Coding-Agent Runs](https://ajinb.github.io/research/sandbox-replay/) | 2026-12 · v1.1 | [PDF](sandbox-replay/sandbox-replay.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
 | [The Price of Persistence: Cost per Resolved Issue, the Failure Tax, and Value-Optimal Step Caps in 147,000 Coding-Agent Runs](https://ajinb.github.io/research/price-of-persistence/) | 2026-12 · v1.1 | [PDF](price-of-persistence/price-of-persistence.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
 | [Never Used Again: Reuse Distance, Utilization and Eviction Policies for the Context of 147,000 Coding-Agent Runs](https://ajinb.github.io/research/context-reuse-eviction/) | 2026-12 · v1.1 | [PDF](context-reuse-eviction/context-reuse-eviction.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
 | [Audit Slices: How Much of a Coding-Agent Trace a Reviewer Must Read](https://ajinb.github.io/research/audit-slices/) | 2026-12 · v1.1 | [PDF](audit-slices/audit-slices.pdf) | [`trajectory-lab`](https://github.com/ajinb/trajectory-lab) |
@@ -16,12 +17,23 @@ infrastructure, agent reliability, and the Model Context Protocol.
 | [Stable by Design: A Control-Theoretic Account of AI-Driven Self-Healing Remediation Loops](https://ajinb.github.io/research/stable-by-design-remediation-loops/) | 2026-09 · v0.3.1 | [PDF](stable-by-design-remediation-loops/stable-by-design-remediation-loops.pdf) | [`remediation-stability-sim`](https://github.com/ajinb/remediation-stability-sim) |
 | [Error Budgets for Autonomy: SLO-Driven Authority Management for Autonomous AI Operators](https://ajinb.github.io/research/error-budgets-for-autonomy/) | 2026-09 · v0.3.1 | [PDF](error-budgets-for-autonomy/error-budgets-for-autonomy.pdf) | [`autonomy-budget`](https://github.com/ajinb/autonomy-budget) |
 
-All 7 are **preprints, not peer reviewed**. Every measured result reproduces from the
+All 8 are **preprints, not peer reviewed**. Every measured result reproduces from the
 companion repository.
 
 ## Cite
 
 ```bibtex
+@article{baby2026sandbox,
+  title     = {What the Sandbox Would Have Blocked: Replaying Sandbox Policies over 147,000 Coding-Agent Runs},
+  author    = {Ajin Baby},
+  journal   = {Preprints},
+  publisher = {Preprints.org},
+  year      = {2026},
+  doi       = {10.20944/preprints202612.3169.v1},
+  url       = {https://www.preprints.org/manuscript/202612.3169},
+  note      = {Preprint, v1.1; not peer reviewed}
+}
+
 @article{baby2026price,
   title     = {The Price of Persistence: Cost per Resolved Issue, the Failure Tax, and Value-Optimal Step Caps in 147,000 Coding-Agent Runs},
   author    = {Ajin Baby},

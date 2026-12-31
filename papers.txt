@@ -7,3 +7,4 @@ error-budgets-for-autonomy
 context-reuse-eviction
 price-of-persistence
 audit-slices
+sandbox-replay
